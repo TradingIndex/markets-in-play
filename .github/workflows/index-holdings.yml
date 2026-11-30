@@ -1,0 +1,36 @@
+# Downloads the official iShares Russell 1000 (IWB) and Russell 2000 (IWM) holdings every Monday from GitHub's
+# US servers (iShares does not send the file to visitors outside the US) and saves them in data/ of this repository.
+name: index-holdings
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download holdings
+        run: |
+          mkdir -p data
+          get() {
+            curl -sSL --retry 3 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36" \
+              "https://www.ishares.com/us/products/$2/1467271812596.ajax?fileType=csv&fileName=$1_holdings&dataType=fund&siteEntryPassthrough=true" \
+              -o "/tmp/$1.csv"
+            if grep -q "^Ticker" "/tmp/$1.csv" && [ "$(wc -l < /tmp/$1.csv)" -gt 500 ]; then
+              cp "/tmp/$1.csv" "data/$1.csv"; echo "$1: $(wc -l < data/$1.csv) lines"
+            else
+              echo "$1: not a holdings file"; head -c 300 "/tmp/$1.csv"; exit 1
+            fi
+          }
+          get IWB 239707/ishares-russell-1000-etf
+          get IWM 239710/ishares-russell-2000-etf
+      - name: Save
+        run: |
+          git config user.name "index-holdings bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/IWB.csv data/IWM.csv
+          git diff --cached --quiet || git commit -m "Weekly Russell holdings"
+          git push
