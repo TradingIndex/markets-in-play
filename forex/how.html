@@ -30,9 +30,10 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 img.post{width:100%;max-width:540px;border-radius:12px;border:1px solid var(--line);display:block;margin:12px 0}
 select,input{background:#120c0a;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;margin-top:4px}
 label{font-size:14px;color:var(--muted)}
-.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media(max-width:720px){.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.grid5.fx6{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:720px){.grid5,.grid5.fx6{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mini{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--text)}.mini:hover{border-color:var(--accent);text-decoration:none}
 .mini .t{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}.mini .t b{font-size:16px}.mini .r{font-size:12px;color:var(--muted);margin-top:2px}
+.fx6 .mini .t{display:block}.fx6 .mini .t span{display:block;font-size:13px;white-space:nowrap}
 .badge{display:inline-block;font-size:11px;line-height:1.5;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:0 6px;margin:4px 4px 0 0}
 .dayhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:26px 0 8px}.dayhead a{font-weight:700;font-size:17px}
 .mkt{color:var(--muted);font-size:13px;margin:-4px 0 8px}
@@ -41,8 +42,9 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:20px 0 40px;colo
 <header><div class="wrap"><a class="brand" href="../index.html" aria-label="Markets In Play - home" title="Markets In Play"><svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="lg" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#0c0806"/><stop offset=".6" stop-color="#140b06"/><stop offset="1" stop-color="#6b2e0c"/></radialGradient></defs><circle cx="50" cy="50" r="49" fill="url(#lg)"/><circle cx="50" cy="50" r="38" fill="none" stroke="#ff6a1a" stroke-width="2.6"/><line x1="33" y1="59.0" x2="33" y2="69.0" stroke="#ff6a1a" stroke-width="1.4"/><rect x="30.4" y="61.0" width="5.2" height="6" fill="#ff6a1a" stroke="#ff6a1a" stroke-width="1.2"/><line x1="39.5" y1="57.0" x2="39.5" y2="65.0" stroke="#ff6a1a" stroke-width="1.4"/><rect x="36.9" y="60.0" width="5.2" height="2" fill="none" stroke="#ff6a1a" stroke-width="1.2"/><line x1="46" y1="51.5" x2="46" y2="64.5" stroke="#ff6a1a" stroke-width="1.4"/><rect x="43.4" y="53.5" width="5.2" height="9" fill="#ff6a1a" stroke="#ff6a1a" stroke-width="1.2"/><line x1="52.5" y1="51.0" x2="52.5" y2="59.0" stroke="#ff6a1a" stroke-width="1.4"/><rect x="49.9" y="54.0" width="5.2" height="2" fill="none" stroke="#ff6a1a" stroke-width="1.2"/><line x1="59" y1="43.0" x2="59" y2="57.0" stroke="#ff6a1a" stroke-width="1.4"/><rect x="56.4" y="45.0" width="5.2" height="10" fill="#ff6a1a" stroke="#ff6a1a" stroke-width="1.2"/><line x1="65.5" y1="42.0" x2="65.5" y2="50.0" stroke="#ff6a1a" stroke-width="1.4"/><rect x="62.9" y="45.0" width="5.2" height="2" fill="none" stroke="#ff6a1a" stroke-width="1.2"/><line x1="72" y1="28.0" x2="72" y2="48.0" stroke="#ff6a1a" stroke-width="1.4"/><rect x="69.4" y="31.0" width="5.2" height="14" fill="#ff6a1a" stroke="#ff6a1a" stroke-width="1.2"/></svg></a><nav class="main"><a class="" href="../index.html">Market</a><a class="" href="../stocks.html">Stocks</a><a class="on" href="../forex/index.html">Forex</a><a class="" href="../indices.html">Indices</a></nav></div><div class="subnav"><div class="wrap"><nav><a class="" href="../forex/index.html">Lists</a><a class="" href="../forex/strength.html">Strength</a><a class="" href="../forex/results.html">Track record</a><a class="on" href="../forex/how.html">How it works</a></nav></div></div></header>
 <main class="wrap"><h1>How it <b>works</b></h1><p class="sub">What we post, when, and what every number means.</p>
 <div class="card"><b>Every weekday around 09:45 Beirut</b> (07:45 London), 15 minutes before the London open, we post the
-5 instruments, out of 28 currency pairs and gold, whose move since yesterday’s close is the most unusual for them, on
-Instagram and in the Daily lists. <b>The next morning around 08:40 Beirut</b>, each one gets its result (did the move keep
+5 currency pairs, out of 28, whose move since yesterday’s close is the most unusual for them, <b>plus gold every day</b>
+(whatever its move), on Instagram and in the Lists. The Track record scores the 5 ranked pairs; gold’s results are listed
+too. <b>The next morning around 08:40 Beirut</b>, each one gets its result (did the move keep
 going or reverse) and a 15-minute chart of the day, and the Track record is updated. Stocks are posted separately at
 16:05 Beirut on the same account (<a href="../how.html">how the stock list works</a>).</div>
 <h2>The numbers</h2><table>
@@ -61,4 +63,4 @@ not direction. Forex is traded with leverage: losses can exceed what you expect.
 slightly from your broker’s.</div></main>
 <footer><div class="wrap">Educational information only, not financial advice and not buy or sell signals. Forex and CFDs are leveraged: most retail accounts lose money trading them. Prices: Yahoo Finance (gold: COMEX gold futures, usually a little above spot XAU/USD); news: ForexFactory calendar. Data can be delayed, incomplete or wrong.<br><br><a href="https://instagram.com/markets.inplay">@markets.inplay on Instagram</a> · 
 
-updated 2026-12-02 12:15 Beirut</div></footer></body></html>
+updated 2026-12-02 12:23 Beirut</div></footer></body></html>
